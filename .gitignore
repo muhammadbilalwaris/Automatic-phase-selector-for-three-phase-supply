@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+ENV/
+dist/
+build/
+*.egg-info/
+
+# Arduino / ESP32 compilation files
+*.hex
+*.bin
+*.elf
+*.eep
+.arduino/
+ArduinoOutput/
+sketch.json
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*~
+
+# Data logs (prevent committing local runs, though sample data is kept)
+data/phase_log.csv
+!data/sample_phase_log.csv

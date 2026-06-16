@@ -1,0 +1,32 @@
++-------------------------------------------------------------------------+
+|                         PHASEPILOT SYSTEM ARCHITECTURE                  |
++-------------------------------------------------------------------------+
+
+                  +-----------------------------------+
+                  |  Three-Phase AC Mains (R, Y, B, N) |
+                  +-----------------+-----------------+
+                                    |
+            +-----------------------+-----------------------+
+            | (AC Voltages)                                 | (AC Lines)
+            v                                               v
++-----------+-----------+                       +-----------+-----------+
+| ZMPT101B AC Voltage   |                       | Interlocked Contactors|
+| Sensors (Isolated)    |                       | Relays (R, Y, B)      |
+| [R Pin 34, Y 35, B 32]|                       +-----------+-----------+
++-----------+-----------+                                   |
+            | (Analog 0-3.3V)                               |
+            v                                               |
++-----------+-----------+                                   |
+|   ESP32 Micro-        |                                   |
+|   Controller Board    |                                   | (Active Line)
+|                       |                                   v
+|  * Health Diagnostics |                       +-----------+-----------+
+|  * State Machine      +---------------------->| Single-Phase Load     |
+|  * Switching Logic    | (Relay Control Pins   |                       |
++-----+-----+-----+-----+  GPIO 25, 26, 27)     +-----------------------+
+      |     |     |
+      |     |     +--------> [Buzzer GPIO 14] (Grid Fault Alarm)
+      |     |
+      |     +--------------> [Auto/Manual Sw GPIO 13] (User Selection)
+      |
+      +--------------------> [Serial Port / USB] (CSV logs / CLI Dashboard)
